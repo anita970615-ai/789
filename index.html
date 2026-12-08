@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1E3A5F">
+  <meta name="description" content="客韻聲林：客語拼音對照、歌曲創作靈感與詞曲輔助工作站。">
+  <title>客韻聲林 — 客語拼音與歌曲創作工作站</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#top" aria-label="客韻聲林首頁"><span class="brand-mark">客</span><span><strong>客韻聲林</strong><small>Hakka Sound & Song Lab</small></span></a><div class="top-actions"><span class="live-tag"><i></i>離線可用・純前端</span><button class="icon-btn" id="theme-toggle" aria-label="切換深色模式" title="切換深色模式">◐</button></div></header>
+  <main id="top" class="shell">
+    <section class="hero"><div class="hero-copy"><p class="eyebrow">客語 × 聲音 × 創作</p><h1>讓每一個聲調，<br><em>都找到自己的旋律。</em></h1><p class="hero-desc">從五腔拼音探索，到下一首歌的第一句靈感。為客語學習者與創作者打造的聲音工作站。</p><div class="hero-meta"><span>✳ 教育部拼音方案架構</span><span>✳ 草稿自動儲存</span></div></div><div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="mountain m1"></div><div class="mountain m2"></div><div class="mountain m3"></div><div class="petal p1">✿</div><div class="petal p2">✿</div><span class="art-note">山歌・桐花・回家的路</span></div></section>
+    <nav class="tabs" aria-label="功能分頁"><button class="tab active" data-tab="dictionary"><span>01</span> 拼音對照</button><button class="tab" data-tab="studio"><span>02</span> 歌曲靈感</button><button class="tab" data-tab="tools"><span>03</span> 詞曲工具</button></nav>
+    <section class="workspace">
+      <div class="main-column">
+        <section class="panel tab-panel active" id="panel-dictionary"><div class="panel-heading"><div><p class="eyebrow">SOUND LIBRARY / 01</p><h2>客語拼音對照表</h2><p class="subhead">探索五腔詞彙，聽聽拼音的聲音。</p></div><button class="pill-btn" id="compare-toggle">⇄ <span>並列腔調</span></button></div>
+          <div class="dialect-row"><label class="select-label" for="dialect">腔調參考</label><select id="dialect"><option value="sixian">四縣腔 Sixian</option><option value="hailu">海陸腔 Hailu</option><option value="dapu">大埔腔 Dapu</option><option value="raoping">饒平腔 Raoping</option><option value="zhaoan">詔安腔 Zhao'an</option></select><span class="standard-note">四縣腔示例・其他腔調待校</span></div>
+          <div class="search-box"><span>⌕</span><input id="search" type="search" placeholder="搜尋漢字、拼音或注音，例如 ngai、我…" autocomplete="off"><kbd>⌘ K</kbd></div>
+          <div class="filter-row"><label>聲母 <select id="initial-filter"><option value="">全部</option></select></label><label>韻母 <select id="final-filter"><option value="">全部</option></select></label><label>聲調 <select id="tone-filter"><option value="">全部</option><option>陰平</option><option>陽平</option><option>上聲</option><option>去聲</option><option>陰入</option><option>陽入</option></select></label><button class="text-btn" id="clear-filters">清除篩選</button></div>
+          <div class="results-meta"><span id="result-count">載入詞彙…</span><span>點選 ＋ 將詞彙加入草稿</span></div><div id="word-grid" class="word-grid"></div>
+          <details class="about-data"><summary>關於拼音與轉寫</summary><p>客語拼音採教育部客家語拼音方案概念，入聲以 -p、-t、-k 收尾；四縣腔的 ii 為舌尖前不圓唇元音。注音、漢語拼音、白話字及日韓近似音僅供學習者比照，並非一對一標準音標；此示範詞庫適合探索，正式教材或出版前請以教育部辭典逐詞校訂。不同腔調的詞形、調值可能有差異。</p></details>
+        </section>
+        <section class="panel tab-panel" id="panel-studio"><div class="panel-heading"><div><p class="eyebrow">SONG SEED / 02</p><h2>歌曲創作靈感</h2><p class="subhead">挑選一條創作路徑，生成完整企劃草案。</p></div><span class="panel-icon">♫</span></div>
+          <div class="select-grid"><label>創作主題<select id="theme"><option>山林與桐花</option><option>返鄉與記憶</option><option>現代都會情感</option><option>飲食與茶香</option><option>青春熱血</option><option>傳統山歌新唱</option><option>奇幻與科幻（賽博客家）</option></select></label><label>音樂曲風<select id="genre"><option>客家民謠（山歌／採茶調）</option><option>Indie Folk 獨立民謠</option><option>City Pop 城市流行</option><option>Lo-Fi Hip Hop</option><option>搖滾／龐克</option><option>R&B／Neo-Soul</option><option>電子舞曲 EDM</option></select></label><label>客語腔調<select id="song-dialect"><option>四縣腔</option><option>海陸腔</option></select></label><label>情緒方向<select id="mood"><option>溫柔而懷念</option><option>明亮、帶著盼望</option><option>勇敢奔放</option><option>靜謐而遼闊</option><option>俏皮、輕快</option></select></label></div>
+          <button class="primary-btn generate-btn" id="generate">✦　生成創作企劃</button><div id="song-result" class="song-result empty-state"><div class="empty-glyph">♫</div><strong>靈感正在山林裡等你</strong><span>選好參數後，生成你的下一首歌。</span></div>
+        </section>
+        <section class="panel tab-panel" id="panel-tools"><div class="panel-heading"><div><p class="eyebrow">LYRIC WORKBENCH / 03</p><h2>詞曲創作工具</h2><p class="subhead">找韻腳、看聲調，讓旋律和語言好好相遇。</p></div><span class="panel-icon">⌁</span></div>
+          <div class="tool-card"><div class="tool-title"><span class="tool-index">A</span><div><h3>客語押韻字庫</h3><p>選擇韻母，找一個適合落腳的字。</p></div></div><div class="rhyme-controls"><label>選擇韻母<select id="rhyme-final"><option value="a">-a</option><option value="ong">-ong</option><option value="un">-un</option><option value="iang">-iang</option><option value="eu">-eu</option><option value="ang">-ang</option><option value="oi">-oi</option></select></label><span class="muted">按 ＋ 加入右側草稿</span></div><div id="rhyme-results" class="rhyme-list"></div></div>
+          <div class="tool-card contour-card"><div class="tool-title"><span class="tool-index">B</span><div><h3>聲調旋律線</h3><p>輸入以空格分開的客語拼音，觀察五度調值走向。</p></div></div><div class="contour-input"><input id="contour-text" value="ngaiˇ oiˇ ngiˇ" aria-label="輸入客語拼音"><button class="secondary-btn" id="draw-contour">繪製聲調</button><button class="sound-btn" id="speak-contour" title="朗讀示範">▶</button></div><div class="chart-wrap"><svg id="contour-chart" viewBox="0 0 640 190" role="img" aria-label="客語聲調音高曲線圖"></svg></div><div id="contour-legend" class="contour-legend"></div><p class="hint">調值會隨腔調、語流而異。圖示是五度制的學習提示，實際旋律創作請以母語者聽感校正，避免「倒字」。</p></div>
+        </section>
+      </div>
+      <aside class="scratch panel"><div class="scratch-head"><div><p class="eyebrow">YOUR NOTEBOOK</p><h2>創作筆記本</h2></div><span class="save-status" id="save-status">● 自動儲存</span></div><p class="scratch-intro">靈感先留在這裡。點選詞彙卡片的 ＋ 可快速插入。</p><textarea id="scratchpad" placeholder="在這裡寫下歌詞、拼音或靈感…" aria-label="創作草稿"></textarea><div class="scratch-count"><span id="char-count">0 字</span><span>儲存於此裝置</span></div><div class="scratch-actions"><button class="secondary-btn" id="export-txt">↓ 匯出 .txt</button><button class="text-btn" id="clear-scratch">清空</button></div><div class="notebook-tip"><span>✳</span><p>每一次靈感都是一顆種子。你的草稿會自動保存在這個瀏覽器。</p></div></aside>
+    </section>
+    <footer><span>客韻聲林 <i>✿</i> 讓客家聲音，繼續唱下去。</span><span>使用教育部客家語拼音方案架構・學習示範版</span></footer>
+  </main><div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="js/data.js"></script><script src="js/app.js"></script>
+</body></html>
